@@ -1,0 +1,23 @@
+public class occurence{
+    public static void main(String[] args){
+        int[] numbers = {1, 2, 3, 4, 5, 1, 2, 1};
+        int target = 1;
+        int count = 0;
+        int firstIndex = -1;
+        int lastIndex = -1;
+        for (int i = 0; i < numbers.length; i++) {
+            if (numbers[i] == target) {
+                count++;
+                if (firstIndex == -1) {
+                    firstIndex = i;
+                }
+                lastIndex = i;
+            }
+        }
+        System.out.println("The number " + target + " occurs " + count + " times in the array.");
+        if (firstIndex != -1) {
+            System.out.println("First occurrence of " + target + " is at index: " + firstIndex);
+            System.out.println("Last occurrence of " + target + " is at index: " + lastIndex);
+        }
+    }
+}
