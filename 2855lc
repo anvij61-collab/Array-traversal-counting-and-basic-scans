@@ -1,0 +1,25 @@
+class Solution {
+    public int minimumRightShifts(List<Integer> nums) {
+
+        int n = nums.size();
+        int count = 0;
+        int index = -1;
+
+        for (int i = 0; i < n; i++) {
+            if (nums.get(i) > nums.get((i + 1) % n)) {
+                count++;
+                index = i;
+            }
+        }
+
+        if (count > 1) {
+            return -1;
+        }
+
+        if (count == 0 || index == n - 1) {
+            return 0;
+        }
+
+        return n - index - 1;
+    }
+}
